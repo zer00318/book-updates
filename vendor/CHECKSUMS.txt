@@ -1,0 +1,7 @@
+# SHA-256 of vendored libraries (format: shasum -a 256). Sources:
+#   jszip.min.js -> jszip 3.10.1  https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js
+#   pdf.min.js -> pdf.js 3.11.174  https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js
+#   pdf.worker.min.js -> pdf.js 3.11.174  https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js
+acc7e41455a80765b5fd9c7ee1b8078a6d160bbbca455aeae854de65c947d59e  jszip.min.js
+5b5799e6f8c680663207ac5b42ee14eed2a406fa7af48f50c154f0c0b1566946  pdf.min.js
+feabdf309770ed24bba31a5467836cdc8cf639c705af27d52b585b041bb8527b  pdf.worker.min.js

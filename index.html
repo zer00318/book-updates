@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fbf4ea" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1d1816" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Book Updates">
+  <meta name="application-name" content="Book Updates">
+  <title>Book Updates</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="icons/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" sizes="180x180">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="app">
+    <section id="installCard" class="install" hidden aria-label="Install the app">
+      <img class="install-icon" src="icons/apple-touch-icon.png" alt="" width="52" height="52">
+      <div class="install-body">
+        <div id="installIos">
+          <strong>Install on your iPhone:</strong> tap Share
+          <svg class="share-glyph" viewBox="0 0 24 24" width="20" height="20" role="img" aria-label="Share icon">
+            <path d="M8 9H6.5A1.5 1.5 0 0 0 5 10.5v9A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-9A1.5 1.5 0 0 0 17.5 9H16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M12 3v12M8.5 6.5 12 3l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg> (on newer iPhones it&rsquo;s in the &bull;&bull;&bull; menu), then <strong>Add to Home Screen</strong> (under View&nbsp;More if you don&rsquo;t see it).
+          <div class="muted install-sub">It opens like an app, works offline and can show notifications.</div>
+        </div>
+        <div id="installPrompt" hidden>
+          <strong>Install Book Updates</strong>
+          <div class="muted install-sub">Open it like an app, even offline.</div>
+          <button id="installBtn" class="btn small primary" type="button">Install</button>
+        </div>
+      </div>
+    </section>
+
+    <header class="top">
+      <div>
+        <h1>Updates <span id="badge" class="badge" hidden aria-label="updates available">0</span></h1>
+        <p class="sub">Do your ebooks have newer editions?</p>
+      </div>
+    </header>
+
+    <section class="panel" aria-labelledby="summaryTitle">
+      <div class="summary">
+        <div>
+          <div id="summaryTitle" class="summary-title">No books yet</div>
+          <div id="lastChecked" class="muted">Never checked</div>
+          <div class="muted tiny">Checks happen when you open the app. There are no checks in the background.</div>
+        </div>
+        <button id="checkBtn" class="btn primary" type="button" disabled>Check for updates</button>
+      </div>
+      <div id="progress" class="progress" hidden><div id="progressBar"></div></div>
+      <div id="notifRow" class="notif-row" hidden>
+        <span id="notifText" class="muted">Get a notification when new editions turn up.</span>
+        <button id="notifBtn" class="btn small" type="button">Turn on</button>
+      </div>
+    </section>
+
+    <section class="add" id="dropZone">
+      <label class="btn big" for="fileInput">
+        <span class="plus" aria-hidden="true">+</span> Add books
+      </label>
+      <input id="fileInput" class="visually-hidden" type="file" multiple accept=".epub,.pdf,application/epub+zip,application/pdf">
+      <div class="add-extra desktop-only">
+        <label class="link" for="folderInput">or choose a whole folder</label>
+        <input id="folderInput" class="visually-hidden" type="file" webkitdirectory multiple>
+        <span class="muted">· or drop files here</span>
+      </div>
+      <p class="muted privacy">EPUB and PDF. Your files stay on this device and are never uploaded. Only the title and author are looked up.</p>
+      <p class="muted privacy ios-help">On iPhone the picker opens the Files app. Books inside Apple Books can&rsquo;t be opened by other apps. Add the .epub/.pdf files from Files (or save them there first).</p>
+      <p id="addNote" class="note" role="status" hidden></p>
+    </section>
+
+    <section id="emptyState" class="empty">
+      <!-- The app icon art, inline: emoji fonts are missing in iOS standalone mode. -->
+      <svg class="empty-art" viewBox="0 0 512 512" width="72" height="72" aria-hidden="true" focusable="false">
+        <defs><linearGradient id="emptyArtBg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="512"><stop offset="0" stop-color="#d2674a"/><stop offset="1" stop-color="#b04830"/></linearGradient></defs>
+        <rect width="512" height="512" rx="112.64" fill="url(#emptyArtBg)"/>
+        <polygon points="87.04,194.56 248.32,220.16 248.32,399.36 87.04,373.76" fill="#fff8ee"/>
+        <polygon points="263.68,220.16 424.96,194.56 424.96,373.76 263.68,399.36" fill="#fff8ee"/>
+        <polygon points="112.64,252.38 222.72,269.86 222.72,278.05 112.64,260.58" fill="#e8c9b4"/>
+        <polygon points="112.64,282.85 222.72,300.32 222.72,308.51 112.64,291.04" fill="#e8c9b4"/>
+        <polygon points="112.64,313.31 222.72,330.78 222.72,338.98 112.64,321.50" fill="#e8c9b4"/>
+        <polygon points="289.28,269.86 399.36,252.38 399.36,260.58 289.28,278.05" fill="#e8c9b4"/>
+        <polygon points="289.28,300.32 399.36,282.85 399.36,291.04 289.28,308.51" fill="#e8c9b4"/>
+        <polygon points="289.28,330.78 399.36,313.31 399.36,321.50 289.28,338.98" fill="#e8c9b4"/>
+        <circle cx="378.88" cy="153.60" r="84.48" fill="url(#emptyArtBg)"/>
+        <circle cx="378.88" cy="153.60" r="69.12" fill="#fffdf9"/>
+        <polygon points="378.88,110.08 412.16,153.60 345.60,153.60" fill="#3f7d58"/>
+        <polygon points="369.66,148.48 388.10,148.48 388.10,192.00 369.66,192.00" fill="#3f7d58"/>
+      </svg>
+      <h2>Start with a few books</h2>
+      <p>Add the ebooks you have downloaded. We work out which book each one is, then check whether a newer edition exists.</p>
+    </section>
+
+    <div id="lists">
+      <section id="secUpdates" hidden><h2 class="sec">Updates available</h2><ul id="listUpdates" class="cards"></ul></section>
+      <section id="secPending" hidden><h2 class="sec">Checking</h2><ul id="listPending" class="cards"></ul></section>
+      <section id="secUnknown" hidden><h2 class="sec">Couldn&rsquo;t identify</h2><ul id="listUnknown" class="cards"></ul></section>
+      <section id="secUptodate" hidden><h2 class="sec">Up to date</h2><ul id="listUptodate" class="cards"></ul></section>
+    </div>
+
+    <footer class="foot">
+      <p class="gift">Your idea, 5 Nov 2026 &middot; v1.0</p>
+      <details class="about">
+        <summary>About</summary>
+        <p>Book updates looks at the title, author and ISBN inside each file, then asks Open Library (and Google Books as a backup) whether a newer edition exists. &ldquo;Newer edition&rdquo; doesn&rsquo;t always mean the content changed. Your library list is saved in this browser; the books themselves never are. Book Updates checks when you open it; it can&rsquo;t check in the background.</p>
+        <p><button id="clearBtn" class="btn small danger" type="button">Clear saved library</button></p>
+      </details>
+    </footer>
+  </main>
+
+  <div id="dropOverlay" class="drop-overlay" hidden>Drop books or folders to add them</div>
+
+  <!-- Vendored copies of jszip 3.10.1 and pdf.js 3.11.174 from cdnjs; SHA-256 in vendor/CHECKSUMS.txt -->
+  <script src="vendor/jszip.min.js"></script>
+  <script src="vendor/pdf.min.js"></script>
+  <script src="js/logic.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
